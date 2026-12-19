@@ -1,5 +1,5 @@
 import uuid
-from typing import Iterable, Iterator, Mapping, Tuple
+from typing import Iterable, Iterator, Mapping, Optional, Tuple
 
 import apache_beam as beam
 
@@ -57,7 +57,7 @@ class _Rechunker(beam.PTransform):
 
 
 class _CopyStage(beam.PTransform):
-    def __init__(self, specs_by_target: Mapping[str, DirectCopySpec]):
+    def __init__(self, specs_by_target: Mapping[str, Optional[DirectCopySpec]]):
         super().__init__()
         self.specs_by_target = specs_by_target
 
@@ -77,7 +77,7 @@ class _CopyStage(beam.PTransform):
 
 def _start_stage(
     target_id: str,
-    specs_by_target: Mapping[str, DirectCopySpec],
+    specs_by_target: Mapping[str, Optional[DirectCopySpec]],
 ) -> Iterator[Tuple[str, DirectCopySpec]]:
     spec = specs_by_target.get(target_id)
     if spec is not None:

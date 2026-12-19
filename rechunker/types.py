@@ -62,11 +62,11 @@ class CopySpec(NamedTuple):
 
 Config = Any  # TODO: better typing for config
 SingleArgumentStageFunction = Callable[
-    [Any, NamedArg(type=Any, name="config")], None
-]  # noqa: F821
+    [Any, NamedArg(type=Any, name="config")], None  # noqa: F821
+]
 NoArgumentStageFunction = Callable[
-    [NamedArg(type=Any, name="config")], None
-]  # noqa: F821
+    [NamedArg(type=Any, name="config")], None  # noqa: F821
+]
 StageFunction = Union[NoArgumentStageFunction, SingleArgumentStageFunction]
 
 
