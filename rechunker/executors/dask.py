@@ -64,8 +64,8 @@ def _make_pipeline(pipeline: Pipeline) -> Delayed:
 
     # we are constructing a HighLevelGraph from scratch
     # https://docs.dask.org/en/latest/high-level-graphs.html
-    layers = dict()  # type: Dict[str, Dict[Union[str, Tuple[str, int]], Any]]
-    dependencies = dict()  # type: Dict[str, Set[str]]
+    layers: Dict[str, Dict[Union[str, Tuple[str, int]], Any]] = dict()
+    dependencies: Dict[str, Set[str]] = dict()
 
     # start with just the config as a standalone layer
     # create a custom delayed object for the config

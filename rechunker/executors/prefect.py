@@ -14,7 +14,7 @@ class PrefectPipelineExecutor(PipelineExecutor[Flow]):
     def pipelines_to_plan(self, pipelines: ParallelPipelines) -> Flow:
         with Flow("rechunker") as flow:
             for pipeline in pipelines:
-                upstream_tasks = []  # type: List[task]
+                upstream_tasks: List[task] = []
                 for stage in pipeline.stages:
                     stage_task = task(stage.function, name=stage.name)
                     if stage.mappable is not None:
